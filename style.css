@@ -1,0 +1,623 @@
+/* ---------- 1. Colors and common values ---------- */
+:root {
+  --pink: #E40078;
+  --purple: #3F0074;
+  --beige: #DAD6C8;
+  --bg: #EFEDE5;
+  --text: #2a2233;
+  --grey: #6d6578;
+  --green: #1f7a4d;
+  --orange: #b25e00;
+  --red: #b3261e;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(63, 0, 116, 0.1);
+}
+
+
+/* ---------- 2. Base styles ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--purple);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 28px 0 14px;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--grey);
+  font-size: 0.92rem;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: auto;
+  padding: 8px 20px 40px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 3. Navigation bar ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 24px;
+  background: var(--purple);
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.logo b {
+  color: #ff7fc0;
+}
+
+.nav nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  overflow-x: auto;
+}
+
+.nav nav a {
+  color: #e9dcf5;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 99px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.nav nav a:hover,
+.nav nav a.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--pink);
+  color: #fff;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(228, 0, 120, 0.35);
+}
+
+.btn:disabled {
+  background: #b9b2c2;
+  cursor: not-allowed;
+}
+
+.btn.sm {
+  padding: 7px 16px;
+  font-size: 0.9rem;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--purple);
+  border: 2px solid var(--purple);
+  padding: 10px 20px;
+}
+
+.btn.ghost:hover {
+  background: var(--purple);
+  color: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* small text-style buttons used in tables */
+.link {
+  background: none;
+  border: 0;
+  color: var(--pink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.link.del {
+  color: var(--red);
+}
+
+
+/* ---------- 5. Forms and inputs ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--beige);
+  border-radius: 12px;
+  font: inherit;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--pink);
+  outline: none;
+}
+
+input[readonly] {
+  background: var(--bg);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.error {
+  color: var(--red);
+  font-size: 0.9rem;
+  min-height: 1.3em;
+  margin-bottom: 8px;
+}
+
+
+/* ---------- 6. Hero (home page top) ---------- */
+.hero {
+  padding: 80px 24px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--purple), var(--pink));
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  max-width: 14em;
+  margin: 0 auto 14px;
+}
+
+.hero p {
+  max-width: 36em;
+  margin: 0 auto 26px;
+  opacity: 0.92;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.hero .btn:not(.ghost) {
+  background: var(--beige);
+  color: var(--purple);
+}
+
+.hero .btn:not(.ghost):hover {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero .btn.ghost {
+  color: #fff;
+  border-color: #fff;
+}
+
+
+/* ---------- 7. Cards and grids ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+form.card:hover,
+.dash .card:hover {
+  transform: none;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.two > input {
+  margin: 0;
+}
+
+/* statistic boxes */
+.stats {
+  position: relative;
+  margin-top: -34px;
+}
+
+.stat {
+  background: #fff;
+  padding: 18px;
+  border-radius: var(--radius);
+  border-left: 6px solid var(--pink);
+  box-shadow: var(--shadow);
+}
+
+.stat b {
+  display: block;
+  font-size: 2rem;
+  color: var(--purple);
+}
+
+/* lab icon, step number and small label */
+.ico {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  font-size: 2rem;
+  background: var(--bg);
+  border-radius: 14px;
+}
+
+.num {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.tag {
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+
+/* seat progress bar */
+.bar {
+  height: 8px;
+  margin: 12px 0 6px;
+  background: var(--beige);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  border-radius: 9px;
+  transition: width 0.5s;
+}
+
+
+/* ---------- 8. Status badges ---------- */
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.available,
+.completed {
+  background: #dff3e8;
+  color: var(--green);
+}
+
+.almost-full,
+.confirmed {
+  background: #ffe9cf;
+  color: var(--orange);
+}
+
+.fully-booked,
+.cancelled {
+  background: #fbdcd9;
+  color: var(--red);
+}
+
+.slot .confirmed {
+  background: #f3d9ff;
+  color: var(--purple);
+}
+
+
+/* ---------- 9. Student dashboard ---------- */
+.dash {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+}
+
+.dash .stats {
+  margin-top: 0;
+}
+
+
+
+.side {
+  align-self: start;
+  margin-top: 28px;
+  padding: 12px;
+  background: var(--purple);
+  border-radius: var(--radius);
+}
+
+.side a {
+  display: block;
+  padding: 10px 14px;
+  color: #e9dcf5;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.side a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--bg);
+  font-size: 0.92rem;
+}
+
+.use {
+  margin-bottom: 12px;
+  font-size: 0.88rem;
+}
+
+
+/* ---------- 10. Tables ---------- */
+.tbl {
+  overflow-x: auto;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+th {
+  background: var(--beige);
+  color: var(--purple);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  font-size: 0.92rem;
+}
+
+tr:not(:last-child) td {
+  border-bottom: 1px solid var(--bg);
+}
+
+td input {
+  width: 80px;
+  margin: 0;
+  padding: 6px 8px;
+}
+
+td select {
+  margin: 0;
+  padding: 6px;
+}
+
+/* booking progress line */
+.prog {
+  width: 90px;
+  height: 6px;
+  background: var(--beige);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.prog i {
+  display: block;
+  height: 100%;
+  background: var(--pink);
+}
+
+
+/* ---------- 11. Popups, toast, empty message ---------- */
+dialog {
+  width: min(440px, 92vw);
+  padding: 26px;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+dialog::backdrop {
+  background: rgba(63, 0, 116, 0.55);
+}
+
+dialog[open] {
+  animation: pop 0.2s ease-out;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+}
+
+.ref {
+  margin: 4px 0 10px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--pink);
+}
+
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 30;
+  transform: translate(-50%, 90px);
+  padding: 12px 22px;
+  background: var(--purple);
+  color: #fff;
+  border-radius: 99px;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+#toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+#toast.err {
+  background: var(--red);
+}
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  font-size: 2rem;
+  color: var(--grey);
+}
+
+.empty p {
+  font-size: 1rem;
+}
+
+
+/* ---------- 12. Footer ---------- */
+.foot {
+  padding: 22px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--grey);
+  background: var(--beige);
+}
+
+
+/* ---------- 13. Mobile screens ---------- */
+@media (max-width: 760px) {
+  .nav {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+  }
+
+  .nav nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+  }
+
+  .hero {
+    padding: 50px 18px;
+  }
+
+  .dash {
+    grid-template-columns: 1fr;
+  }
+
+  .side {
+    display: flex;
+    margin-top: 10px;
+    overflow-x: auto;
+  }
+
+  .side a {
+    white-space: nowrap;
+  }
+}

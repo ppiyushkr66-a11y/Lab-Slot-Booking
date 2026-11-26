@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practical Lab Booking</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Top navigation -->
+<header class="nav">
+  <a href="#" class="logo" data-go="home">🧪 <b>Practical Lab</b> Booking</a>
+  <nav>
+    <a href="#" data-go="home">Home</a>
+    <a href="#" data-go="labs">Explore Labs</a>
+    <a href="#" data-go="bookings">My Bookings</a>
+    <a href="#" data-go="dashboard">Dashboard</a>
+    <a href="#" data-go="about">About</a>
+  </nav>
+  <button class="btn sm" data-go="dashboard">👤 <span id="meName"></span></button>
+</header>
+
+<main>
+
+<!--HOME-->
+<section id="home" class="page">
+  <div class="hero">
+    <h1>Your Practical Learning Starts Here.</h1>
+    <p>Browse lab sessions, check live seat counts and reserve your spot in a few clicks. No clashes, no double bookings.</p>
+    <div class="actions">
+      <button class="btn" data-go="slots">Explore Available Slots</button>
+      <a class="btn data go" href="#how">How It Works</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="grid stats" id="homeStats"></div>
+    <h2>Featured laboratories</h2>
+    <div class="grid" id="featured"></div>
+    <h2 id="how">How it works</h2>
+    <div class="grid steps">
+      <div class="card"><span class="num">1</span><h3>Explore labs</h3><p class="muted">Explore available laboratories.</p></div>
+      <div class="card"><span class="num">2</span><h3>Pick a slot</h3><p class="muted">Select a suitable date and time.</p></div>
+      <div class="card"><span class="num">3</span><h3>Confirm</h3><p class="muted">Confirm your practical session.</p></div>
+    </div>
+  </div>
+</section>
+
+<!--EXPLORE LABS-->
+<section id="labs" class="page wrap" hidden>
+  <h2>Explore laboratories</h2>
+  <input type="search" id="labSearch" placeholder="Search laboratories by name...">
+  <div class="grid" id="labGrid"></div>
+</section>
+
+<!--SLOT BOOKING-->
+<section id="slots" class="page wrap" hidden>
+  <h2>Book a practical slot</h2>
+  <div class="filters">
+    <input type="search" id="fSearch" placeholder="Search by lab name...">
+    <select id="fCat"><option value="">All categories</option><option>Computing</option><option>Science</option><option>Engineering</option></select>
+    <input type="date" id="fDate" aria-label="Date">
+    <select id="fTime"><option value="">Any time</option><option value="AM">Morning</option><option value="PM">Afternoon</option></select>
+    <select id="fStatus"><option value="">Any availability</option><option>Available</option><option>Almost Full</option><option>Fully Booked</option></select>
+  </div>
+  <div class="grid" id="slotGrid"></div>
+</section>
+
+<!----STUDENT DASHBOARD-->
+<section id="dashboard" class="page wrap" hidden>
+  <div class="dash">
+    <aside class="side">
+      <a href="#" data-go="dashboard">📊 Overview</a>
+      <a href="#" data-go="slots">🗓️ Book a slot</a>
+      <a href="#" data-go="bookings">🎟️ My bookings</a>
+      <a href="#" data-go="admin">🛠️ Admin panel</a>
+    </aside>
+    <div>
+      <h2 id="welcome"></h2>
+      <div class="grid stats" id="dashStats"></div>
+      <div class="two">
+        <div class="card"><h3>Recent activity</h3><ul id="activity" class="list"></ul></div>
+        <div class="card"><h3>Lab usage</h3><div id="usage"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-----MY BOOKINGS------>
+<section id="bookings" class="page wrap" hidden>
+  <h2>My bookings</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Booking ID</th><th>Student</th><th>Laboratory</th><th>Date</th><th>Time</th><th>Status</th><th>Progress</th><th></th></tr></thead>
+    <tbody id="myRows"></tbody>
+  </table></div>
+</section>
+
+<!------ADMIN-->
+<section id="admin" class="page wrap" hidden>
+  <h2>Admin panel <span class="badge almost-full">demo</span></h2>
+  <div class="two">
+    <form class="card" id="labForm">
+      <h3>Add / edit laboratory</h3>
+      <input type="hidden" name="lid">
+      <input name="lname" placeholder="Laboratory name">
+      <select name="lcat"><option>Computing</option><option>Science</option><option>Engineering</option></select>
+      <input name="lno" placeholder="Lab number (e.g. LAB-107)">
+      <input name="lcap" type="number" min="1" placeholder="Maximum capacity">
+      <textarea name="ldesc" rows="2" placeholder="Short description"></textarea>
+      <div class="actions"><button class="btn">Save laboratory</button><button type="reset" class="btn ghost" onclick="this.form.lid.value=''">Clear</button></div>
+    </form>
+    <form class="card" id="slotForm">
+      <h3>Add time slot</h3>
+      <select name="slab"></select>
+      <input name="sdate" type="date">
+      <div class="two"><input name="sstart" type="time" aria-label="Start"><input name="send" type="time" aria-label="End"></div>
+      <input name="scap" type="number" min="1" placeholder="Capacity">
+      <button class="btn">Add slot</button>
+    </form>
+  </div>
+  <h3>Laboratories</h3>
+  <div class="tbl"><table><thead><tr><th>Name</th><th>Category</th><th>No.</th><th>Capacity</th><th></th></tr></thead><tbody id="adLabs"></tbody></table></div>
+  <h3>Slots and capacity</h3>
+  <div class="tbl"><table><thead><tr><th>Laboratory</th><th>Date</th><th>Time</th><th>Seats left</th><th>Capacity</th></tr></thead><tbody id="adSlots"></tbody></table></div>
+  <h3>All bookings</h3>
+  <div class="tbl"><table><thead><tr><th>ID</th><th>Student</th><th>Laboratory</th><th>Date</th><th>Status</th></tr></thead><tbody id="adBook"></tbody></table></div>
+</section>
+
+<!------ABOUT---->
+<section id="about" class="page wrap" hidden>
+  <h2>About: lab cautions</h2>
+  <div class="grid">
+    <div class="card"><div class="ico">⏰</div><h3>Arrive on time</h3><p class="muted">Bring your booking ID. Late students may not be allowed to enter the session.</p></div>
+    <div class="card"><div class="ico">🥽</div><h3>Wear safety gear</h3><p class="muted">Use a lab coat, goggles and closed shoes where required, especially in Chemistry and the Mechanical Workshop.</p></div>
+    <div class="card"><div class="ico">🚫</div><h3>No food or drinks</h3><p class="muted">Keep food and drinks outside the lab. Store bags in the designated area.</p></div>
+    <div class="card"><div class="ico">🔌</div><h3>Ask before you touch</h3><p class="muted">Do not switch on equipment, machines or power supplies without your instructor's permission.</p></div>
+    <div class="card"><div class="ico">🧯</div><h3>Know the exits</h3><p class="muted">Locate the fire extinguisher, first aid kit and emergency exit as soon as you enter.</p></div>
+    <div class="card"><div class="ico">⚠️</div><h3>Report problems</h3><p class="muted">Tell the instructor immediately about spills, sparks, damaged equipment or injuries.</p></div>
+    <div class="card"><div class="ico">💇</div><h3>Dress safely</h3><p class="muted">Tie back long hair and avoid loose clothing or jewellery near machines and circuits.</p></div>
+    <div class="card"><div class="ico">🧹</div><h3>Leave it clean</h3><p class="muted">Switch off your station, return all tools and clean your area before leaving.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">Practical Lab Booking · PIYUSH SINGH · no real bookings are made · <button class="link" onclick="resetDemo()">Reset demo data</button></footer>
+
+<!-- Booking form modal -->
+<dialog id="bookModal">
+  <form id="bookForm" novalidate>
+    <h3>Book your session</h3>
+    <input type="hidden" name="slotId">
+    <input name="sname" placeholder="Student name">
+    <input name="reg" placeholder="Registration number">
+    <input name="email" type="email" placeholder="Email address">
+    <input name="dept" placeholder="Department">
+    <input name="labName" readonly aria-label="Laboratory">
+    <div class="two"><input name="bdate" readonly aria-label="Date"><input name="btime" readonly aria-label="Time slot"></div>
+    <p class="error" id="formErr" role="alert"></p>
+    <div class="actions"><button class="btn">Confirm booking</button><button type="button" class="btn ghost" onclick="bookModal.close()">Cancel</button></div>
+  </form>
+</dialog>
+
+<!-- Confirmation modal -->
+<dialog id="doneModal">
+  <h3>✅ Booking confirmed</h3>
+  <p>Your booking reference is</p>
+  <p class="ref" id="refId"></p>
+  <p class="muted">Demo booking only. It is not submitted to a real college server.</p>
+  <button class="btn" onclick="doneModal.close()">Done</button>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
